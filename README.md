@@ -60,6 +60,7 @@ missing. The skill distinguishes normal completion from cancellation and covers 
 | `react-best-practices`           | Apply robust React component, state, effect, and performance patterns.   |
 | `reserve-line-height`            | Reserve one line without layout shift when content appears.              |
 | `seamless-hit-target`            | Expand hit targets without changing visible or focus geometry.           |
+| `shared-list-hover-progress`     | Carry hover fade-in progress between rows during quick pointer moves.    |
 | `shared-spring-offset-decay`     | Coordinate surface motion and content alignment with a decaying offset.  |
 | `stable-control-position`        | Keep a control in place while it is being operated.                      |
 | `stable-width-button`            | Reserve dynamic label width to prevent button jitter.                    |

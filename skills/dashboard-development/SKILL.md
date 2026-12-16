@@ -1,0 +1,73 @@
+---
+name: dashboard-development
+description: Engineering stack, design system, layout discipline, and interaction standards for building lightweight, high-craft web dashboards and inspection workbenches with Vite, SolidJS, Tailwind CSS v4, Kobalte, Phosphor Icons, and Motion. Use when creating or refactoring internal dashboards, evaluation replay consoles, observability UIs, or data inspection tools.
+---
+
+# Dashboard Development
+
+Use this skill whenever building a new web dashboard, replay console, evaluation inspector, or observability workbench.
+
+## 1. Standard Lightweight Stack
+
+- **Framework & Build**: `Vite` + `SolidJS` + `TypeScript` (`strict: true`) + `pnpm`.
+- **Styling & Reset**: `Tailwind CSS v4` via `@tailwindcss/vite`, relying on Tailwind v4's native Preflight reset and `@theme inline` for font stacks and semantic tokens.
+- **Headless UI Primitives**: `@kobalte/core` for accessible `Select`, `Tabs`, `ToggleGroup`, `ToggleButton`, `Tooltip`, `Popover`, `Dialog`, and `Separator`. Never ship raw native `<select>`, native checkboxes, or browser default `title` tooltips as primary UI controls.
+- **Icons**: **Phosphor Icons** across the entire application for consistent stroke weight and geometry (e.g. `phosphor-solid` or official `@phosphor-icons` SVG/Solid wrappers). Do not mix icon families.
+- **Motion**: Use CSS transitions for simple property changes, and **Motion** (`motion`) with **spring-based animations** for richer transitions, floating popovers, panel reveals, and sliding active indicators.
+- **Lightweight Data Layer**: Serve local files, datasets, and `/api/*` endpoints through a Vite server middleware plugin in development and a lightweight Hono server in production. Support HTTP `Range` requests for audio/media and strictly validate paths against directory traversal.
+- **High-Frequency Views**: Render dense static/redraw visuals (waveforms, spectrograms, timelines, heatmaps) on HiDPI `<canvas>` scaled by `devicePixelRatio`, and drive 60fps playheads, crosshairs, and interactive markers via Solid fine-grained signals on DOM overlays.
+
+## 2. Design System & Visual Discipline
+
+### OKLCH Semantic Palette
+
+- Define all color tokens in **`oklch(...)`** inside a single token stylesheet so perceptual lightness and contrast stay uniform across hues in both Light and Dark themes:
+  - Surfaces: `--surface-canvas`, `--surface-panel`, `--surface-subtle`, `--surface-hover`, `--surface-active`
+  - Borders: `--border-subtle`, `--border-default`, `--border-strong`
+  - Text: `--ink-primary`, `--ink-secondary`, `--ink-muted`, `--ink-inverse`
+- Never hardcode arbitrary hex/rgb colors inside feature components.
+- Keep the page canvas and chrome neutral. Use color purposefully for semantic states, data series, and visual focal points — never scatter color everywhere, because highlighting everything means nothing stands out. Avoid decorative gradients and heavy drop shadows.
+
+### Restrained Geometry & Strict Type Scale
+
+- **Restrained corners**: Keep the interface crisp and structured. Avoid excessive rounding or pill-heavy layouts. Lock to 2–3 small radius tokens across the design system (for example `6px` panels, `4px` controls, `2px` tags); reserve `9999px` strictly for pure geometric status dots.
+- **Strict typography scale**: Use only the design system's predefined type scale (e.g. 4 sizes: `title`, `heading`, `body`, `caption`) and font weights (`400` regular, `500` medium, plus `600` only for primary KPI numbers). Never invent ad-hoc arbitrary pixel sizes (`text-[11px]`, `text-[13.5px]`) or inconsistent weight pairings.
+- **Monospace discipline**: Apply `font-mono tabular-nums` exclusively to numbers, timestamps, IDs, code, and JSON. Inside any `font-mono` context, explicitly restore `font-sans` on character symbols, arrows, and SF Symbol glyphs (e.g. `←`, `→`, `⌘`, `⏎`) so they inherit proper system glyph metrics.
+- **Default English UI**: Write all UI copy, labels, empty states, error messages, and tooltips in concise English (`<html lang="en">`) by default unless explicitly requested otherwise.
+
+### Zero-FOUC Light & Dark Themes
+
+- Inject a tiny synchronous inline `<script>` at the top of `index.html` `<head>` (before stylesheets/body) that resolves `localStorage` or `prefers-color-scheme`, sets `html.dark` / `html.light`, and sets `documentElement.style.colorScheme`.
+- Pair it with `@media (prefers-color-scheme: dark) { :root:not(.light) { ... } }` in CSS so even pre-script paint matches the user's system theme with zero white flash on reload.
+
+## 3. Information Architecture, Modern Responsive Layout & Subpixel Precision
+
+- **Clean UI & layered disclosure**: Keep primary surfaces clean and uncluttered. Structure complex metadata with clear navigation hierarchy and layered disclosure so secondary detail is accessible without crowding the primary workspace.
+- **Modern CSS layout**: Prefer modern CSS layout primitives — `CSS Grid`, `subgrid`, `Container Queries (@container)`, `auto-fit / minmax()`, `sticky`, and `dvh` — over brittle magic pixel calculations or JS layout hacks.
+- **Full-viewport responsive**: Design and verify for both wide desktop displays (`>=1440px`) and engineer split-screen widths (`768–1100px`):
+  - Never cram fixed-width controls into a single rigid header row where they collide at narrow widths; define explicit responsive row reflow/wrapping.
+  - Put `min-w-0` and `truncate` on shrinkable flex/grid children so text never overflows borders or overlaps neighbors.
+  - Collapse multi-column grids gracefully (`4 -> 2 -> 1`, `2 -> 1`) and contain wide canvases/tables inside local horizontal scroll containers without overflowing the page (`scrollWidth <= innerWidth`).
+- **Physical separation of scales**: Separate distinct ruler/annotation bands into dedicated horizontal tracks divided by hairlines rather than packing overlapping labels into one band.
+- **Subpixel precision (`0.5px` matters)**: Treat even `0.5px` misalignment as a defect. Eliminate doubled `1px + 1px` adjacent borders, unaligned Canvas hairlines (snap strokes to `Math.round(x) + 0.5`), baseline offsets, and subpixel shifts during state changes.
+
+## 4. Zero Layout Shift & Tactile Interaction
+
+- **Stable width for dynamic controls**:
+  - For buttons, tabs, and badges switching among a finite set of labels (e.g. `Save` / `Saving...` / `Saved`, `PASS` / `FAIL`), reserve the widest variant using a block-level zero-height invisible sibling (`invisible flex h-0 flex-col overflow-clip leading-0`) instead of fragile fixed widths.
+  - For dynamic numeric readouts (timers, counters, percentages, slider values), reserve per-digit slots (`0–9` zero-height columns, `\u00a0` for trailing spaces) with `tabular-nums` so neighboring controls never shift.
+- **No flow-pushing notices**: Never inject sudden alerts, validation errors, or loading banners into normal document flow in a way that pushes content downward. Either reserve a fixed slot in flow or render them as out-of-flow overlays/toasts.
+- **Out-of-flow highlights**: Hover, active, search-hit, and playback-synced highlights must never alter `font-weight`, `padding`, or `border` in flow. For word-level or span-level text highlighting (such as transcripts), render normal single-space inline prose and draw highlights on a detached `DOMRect`-measured overlay layer (`ResizeObserver`) with `0px` layout shift.
+- **Responsive hover feel (instant/fast-in, slower-out)**: Add generous hover states across interactive controls, rows, cards, and anchors, using **instant/fast entry (`0–50ms`) and slower smooth exit (`160–220ms ease-out`)** so pointer movement feels immediately responsive yet calm on leave.
+- **Keyboard-first, capture-phase shortcuts & hit targets**: Provide non-conflicting keyboard shortcuts for high-frequency inspection flows with a compact single-line `<kbd>` legend. Register global transport/navigation shortcuts (especially `Space` and arrow keys) in the **capture phase** (`window.addEventListener("keydown", handler, { capture: true })`) with `preventDefault()` + `stopPropagation()`:
+  - Yield global shortcuts **only** when focus is inside a text-entry control (`input` excluding button/checkbox/radio/range, `textarea`, `[contenteditable]`) or when a popup/menu/listbox/dialog is **actively open** (`[aria-expanded="true"]`, `[role="listbox"]`, `[role="menu"]`, `[role="dialog"]`).
+  - Never treat a closed combobox trigger (`role="combobox"` with `aria-expanded="false"`) or a previously clicked button/toggle as a typing target; otherwise clicking any toolbar button or closing a dropdown traps `Space` (either swallowing it or double-triggering the focused button on `keyup`). Reserve `Enter` for activating focused buttons and keep `Space` reliably bound to primary transport play/pause outside text inputs and open popups.
+  - Ensure small interactive anchors have at least a `20x20px` hit target.
+
+## 5. Verification Gate
+
+Before declaring a dashboard done:
+
+1. Run `pnpm typecheck` and `pnpm build` with zero errors.
+2. Verify in a real browser across **both narrow split-screen (`800–960px`) and wide (`1440px`) viewports** in **Light and Dark** modes.
+3. Confirm `0` console errors, `0` failed requests, `scrollWidth <= innerWidth`, zero white flash on reload, subpixel alignment (`0.5px` clean), and `0px` layout shift when toggling states or hovering/clicking interactive elements.

@@ -1,0 +1,34 @@
+{
+  "skill_name": "dashboard-development",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build a standalone local web replay workbench for Full-Duplex-Bench v3 evaluation results located at a local directory configurable via `FDB_V3_ROOT`. Functional requirements: (1) Automatically discover evaluated providers, all benchmark cases (`fdb_v3_data_released/`), scenario definitions (`benchmark_data_v2.json`), per-case `metadata.json` and `result_{provider}.json`, aggregate evaluation/pass-rate/latency JSON reports, and audio files (`input.wav`, `output_{provider}.wav`). (2) Synchronized three-track audio timeline showing the user Input track, Agent Output track, and client-side Mixed (Input + Output) track, with black-box evaluation metadata markers overlaid (user speech end, tool call timestamps, agent first response, filler span, key-info span, and word-level ASR segments). (3) Switch between Waveform mode and detailed colored Spectrogram mode. (4) Direct click-to-seek and drag-scrubbing on the tracks/timeline, keyboard shortcuts (including Space to play/pause and Left/Right arrows to switch cases), channel monitoring (Mix / Input / Output), and switching across cases and providers. (5) Support both Light and Dark themes and display structured metadata cards with evaluation results, latency breakdowns, expected vs actual tool calls with judge explanations, and word-synced input/output transcripts.",
+      "expected_output": "A standalone Vite + SolidJS + TypeScript + Tailwind CSS v4 + Kobalte + Phosphor Icons + Motion dashboard implementing all FDB-v3 replay features with OKLCH neutral tokens, zero-FOUC theme initialization, responsive wide/split-screen layout, stable-width controls, out-of-flow transcript highlight overlays, capture-phase global shortcuts, fast-in/slow-out hovers, and verified zero console/network errors.",
+      "files": [],
+      "expectations": [
+        "Uses Vite, SolidJS, TypeScript (strict), pnpm, Tailwind CSS v4 (@tailwindcss/vite), @kobalte/core, Phosphor Icons, and Motion (spring-based where applicable).",
+        "Defines neutral semantic color tokens in oklch(...) and supports Light and Dark modes with a synchronous <head> theme script and prefers-color-scheme fallback to prevent reload flash.",
+        "Renders synchronized Input, Output, and Mixed audio tracks with Waveform and detailed colored Spectrogram modes, click-to-seek, drag-scrubbing, and black-box metadata markers.",
+        "Keeps typography strictly on a small design-system scale with restrained border radii, restores font-sans for character symbols inside font-mono contexts, and keeps all UI copy in English.",
+        "Avoids layout shift on dynamic states and renders transcripts as normal inline prose with an out-of-flow overlay highlight layer.",
+        "Registers global transport/navigation shortcuts in the capture phase so Space still toggles playback after clicking toolbar buttons or closing dropdowns, yielding only in text-entry inputs or open popups.",
+        "Adapts cleanly to both wide (>=1440px) and narrow split-screen (800-960px) viewports with zero horizontal overflow, zero overlapping controls, and fast-in/slow-out hover states.",
+        "Passes pnpm typecheck and pnpm build cleanly and reads live FDB-v3 data and WAV Range streams from FDB_V3_ROOT."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Build a local experiment telemetry dashboard that reads JSONL trace runs from a local directory, lets engineers filter by model and status, inspect latency percentiles and token/cost breakdowns per run, and drill into individual step timelines with keyboard navigation.",
+      "expected_output": "A Vite + SolidJS + Tailwind v4 + Kobalte + Phosphor dashboard with layered disclosure (overview list + drill-down detail), OKLCH neutral palette, responsive split-screen layout, stable-width filter/status controls, capture-phase shortcuts, and zero-FOUC Light/Dark support.",
+      "files": [],
+      "expectations": [
+        "Scaffolds with Vite + SolidJS + Tailwind CSS v4 + @kobalte/core + Phosphor Icons + Motion.",
+        "Uses OKLCH semantic tokens, restrained corners, strict font size/weight hierarchy, and English-only UI copy.",
+        "Implements layered disclosure and clear navigation rather than cramming all trace details into one flat view.",
+        "Uses modern CSS layout (Grid, Container Queries) and stays clean at both 800-960px and 1440px widths.",
+        "Prevents layout shift on status toggles, dynamic readouts, and transient notices."
+      ]
+    }
+  ]
+}

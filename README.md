@@ -38,6 +38,7 @@ missing. The skill distinguishes normal completion from cancellation and covers 
 | `check-domain-availability`      | Check domain availability directly through authoritative RDAP data.      |
 | `component-sizing-strategy`      | Separate intrinsic component size from container-owned layout.           |
 | `css-border-stroke-strategy`     | Choose CSS stroke techniques with explicit layout trade-offs.            |
+| `dashboard-development`          | Build clean Vite + SolidJS dashboards with OKLCH tokens and zero jitter. |
 | `expanded-touch-target`          | Expand compact controls without changing their visible footprint.        |
 | `fade-glass-by-strength`         | Animate glass strength without dirty partial-opacity blur.               |
 | `figma-browser-visual-compare`   | Compare measured Figma references with real browser rendering.           |
@@ -75,9 +76,9 @@ missing. The skill distinguishes normal completion from cancellation and covers 
 ## Evaluation
 
 Repository-owned evaluations live under `evals/<skill-name>/`, outside installable skill folders.
-Behavioral contracts and their retained run artifacts cover `figma-browser-visual-compare`,
-`layout-measurement-strategy`, and `pointer-drag-release`. Other skills receive structural and
-format validation in CI.
+Behavioral contracts and their retained run artifacts cover `dashboard-development`,
+`figma-browser-visual-compare`, `layout-measurement-strategy`, and `pointer-drag-release`. Other
+skills receive structural and format validation in CI.
 
 When a behavioral regression is found, add a failing eval before changing the skill. Do not require
 the no-skill baseline to fail: base models improve, while the skill's behavioral contract should

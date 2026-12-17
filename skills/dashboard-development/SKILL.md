@@ -40,9 +40,12 @@ Use this skill whenever building a new web dashboard, replay console, evaluation
 - Inject a tiny synchronous inline `<script>` at the top of `index.html` `<head>` (before stylesheets/body) that resolves `localStorage` or `prefers-color-scheme`, sets `html.dark` / `html.light`, and sets `documentElement.style.colorScheme`.
 - Pair it with `@media (prefers-color-scheme: dark) { :root:not(.light) { ... } }` in CSS so even pre-script paint matches the user's system theme with zero white flash on reload.
 
-## 3. Information Architecture, Modern Responsive Layout & Subpixel Precision
+## 3. Information Architecture, Density & Responsive Layout
 
 - **Clean UI & layered disclosure**: Keep primary surfaces clean and uncluttered. Structure complex metadata with clear navigation hierarchy and layered disclosure so secondary detail is accessible without crowding the primary workspace.
+- **Restrained copy & essential top-level chrome**: Keep top-level UI strictly to necessary labels and real information. Omit filler copy, decorative subtitles, and verbose disambiguation qualifiers or explanatory clauses that restate the obvious. When definitions, caveats, or methodology genuinely need clarification, disclose them progressively inside tooltips, `About`/`Help` popovers, or a consolidated footer note rather than cluttering primary surfaces.
+- **Compact density & proximity hierarchy**: Target workbench density (`p-2.5`/`p-3` panels, `h-7` controls, `28–36px` dense rows) rather than spacious marketing-card padding (`p-6`/`gap-6`). Keep spacing tight inside a group (`4–8px`) and clearly separated between groups (`12–16px` or hairline dividers, `>=2x` inner spacing) so clusters read naturally without walls of borders.
+- **Never pad or stretch to fill space**: Do not invent decorative KPI cards, duplicate summaries, or stretched layouts just to hide empty space. Let whitespace collect cleanly between sections and at natural trailing edges — never stretch a key-value pair across a wide container with a void in the middle.
 - **Modern CSS layout**: Prefer modern CSS layout primitives — `CSS Grid`, `subgrid`, `Container Queries (@container)`, `auto-fit / minmax()`, `sticky`, and `dvh` — over brittle magic pixel calculations or JS layout hacks.
 - **Full-viewport responsive**: Design and verify for both wide desktop displays (`>=1440px`) and engineer split-screen widths (`768–1100px`):
   - Never cram fixed-width controls into a single rigid header row where they collide at narrow widths; define explicit responsive row reflow/wrapping.
@@ -51,7 +54,19 @@ Use this skill whenever building a new web dashboard, replay console, evaluation
 - **Physical separation of scales**: Separate distinct ruler/annotation bands into dedicated horizontal tracks divided by hairlines rather than packing overlapping labels into one band.
 - **Subpixel precision (`0.5px` matters)**: Treat even `0.5px` misalignment as a defect. Eliminate doubled `1px + 1px` adjacent borders, unaligned Canvas hairlines (snap strokes to `Math.round(x) + 0.5`), baseline offsets, and subpixel shifts during state changes.
 
-## 4. Zero Layout Shift & Tactile Interaction
+## 4. Direct-Manipulation Visualizations
+
+When data is faster to diagnose visually than in raw tables or JSON, build interactive visualizations matched to the data shape:
+
+- **Time & execution**: zoomable/scrubbable timelines, waterfalls, flamegraphs.
+- **Signals & telemetry**: waveforms, color spectrograms, synchronized multi-series charts.
+- **Distributions & comparisons**: brushable histograms, scatter plots, heatmaps, run-by-case matrices.
+- **Structure & flow**: clickable call trees, state graphs, dependency DAGs.
+- **Synced streams & prose**: playhead- or cursor-synced transcripts, step replays, live log/token indicators with click-to-seek.
+
+Make visualizations directly manipulable and cross-linked with surrounding tables and detail panels — pointer crosshairs with exact readouts, hover-linked highlighting, click-to-select/seek, drag-to-scrub or brush-filter, and wheel zoom/pan. Never add decorative charts (gauges, pie charts, redundant sparklines) for simple scalar metadata where a compact table or badge is clearer.
+
+## 5. Zero Layout Shift & Tactile Interaction
 
 - **Stable width for dynamic controls**:
   - For buttons, tabs, and badges switching among a finite set of labels (e.g. `Save` / `Saving...` / `Saved`, `PASS` / `FAIL`), reserve the widest variant using a block-level zero-height invisible sibling (`invisible flex h-0 flex-col overflow-clip leading-0`) instead of fragile fixed widths.
@@ -68,7 +83,7 @@ Use this skill whenever building a new web dashboard, replay console, evaluation
   - Never treat a closed combobox trigger (`role="combobox"` with `aria-expanded="false"`) or a previously clicked button/toggle as a typing target; otherwise clicking any toolbar button or closing a dropdown traps `Space` (either swallowing it or double-triggering the focused button on `keyup`). Reserve `Enter` for activating focused buttons and keep `Space` reliably bound to primary transport play/pause outside text inputs and open popups.
   - Ensure small interactive anchors have at least a `20x20px` hit target.
 
-## 5. Verification Gate
+## 6. Verification Gate
 
 Before declaring a dashboard done:
 

@@ -123,10 +123,10 @@ Wiring the layer (framework-agnostic structure):
   </div>
 
   {/* Pure inline prose — zero padding/margin/border on token spans */}
-  <p class="relative leading-6">
+  <p class="relative select-text leading-6">
     {tokens.map((t, i) => (
       <>
-        <span data-token-index={i} class="cursor-pointer">
+        <span data-token-index={i}>
           {t.text}
         </span>
         {" "}

@@ -7,6 +7,8 @@ description: Engineering stack, design system, layout discipline, and interactio
 
 Use this skill whenever building a new web dashboard, replay console, evaluation inspector, or observability workbench.
 
+> **Prompting with this skill:** Provide only **functional requirements, data sources, and user workflows** — omit ad-hoc UI, styling, layout, or stack instructions unless intentionally overriding a rule here. This skill already owns the design system, density, and interaction contracts; adding redundant or competing UI prescriptions dilutes cohesion and introduces rule conflicts.
+
 ## 1. Standard Lightweight Stack
 
 - **Framework & Build**: `Vite` + `SolidJS` + `TypeScript` (`strict: true`) + `pnpm`.

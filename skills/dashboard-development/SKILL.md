@@ -56,7 +56,7 @@ Use this skill whenever building a new web dashboard, replay console, evaluation
 - **Physical separation of scales**: Separate distinct ruler/annotation bands into dedicated horizontal tracks divided by hairlines rather than packing overlapping labels into one band.
 - **Subpixel precision (`0.5px` matters)**: Treat even `0.5px` misalignment as a defect. Eliminate doubled `1px + 1px` adjacent borders, unaligned Canvas hairlines (snap strokes to `Math.round(x) + 0.5`), baseline offsets, and subpixel shifts during state changes.
 
-## 4. Direct-Manipulation Visualizations
+## 4. Professional-Grade, Direct-Manipulation Visualizations
 
 When data is faster to diagnose visually than in raw tables or JSON, build interactive visualizations matched to the data shape:
 
@@ -66,7 +66,9 @@ When data is faster to diagnose visually than in raw tables or JSON, build inter
 - **Structure & flow**: clickable call trees, state graphs, dependency DAGs.
 - **Synced streams & prose**: playhead- or cursor-synced transcripts, step replays, live log/token indicators with click-to-seek.
 
-Make visualizations directly manipulable and cross-linked with surrounding tables and detail panels — pointer crosshairs with exact readouts, hover-linked highlighting, click-to-select/seek, drag-to-scrub or brush-filter, and wheel zoom/pan. Never add decorative charts (gauges, pie charts, redundant sparklines) for simple scalar metadata where a compact table or badge is clearer.
+- **Professional-grade domain fidelity**: Match the rendering quality and ergonomics of specialist native tools (DAWs, profilers, oscilloscopes, IDE debuggers) instead of shipping toy approximations — e.g. for audio, HiDPI multi-track waveforms, high-resolution color-mapped mel/STFT spectrograms (windowed FFT in dB scale computed off-thread in a Web Worker), sample-accurate scrubbing, channel solo/mix monitoring, and cursor-anchored zoom; for traces/logs, sub-millisecond zoom, minimap viewport bars, and non-blocking `60fps` interaction.
+- **Directly manipulable & cross-linked**: Sync visualizations with surrounding tables and detail panels via pointer crosshairs with exact readouts, hover-linked highlighting, click-to-select/seek, pointer-captured drag-to-scrub or brush-filter, and wheel zoom/pan.
+- **No decorative charts**: Never add gauges, pie charts, or redundant sparklines for simple scalar metadata where a compact table or badge is clearer.
 
 ## 5. Zero Layout Shift & Tactile Interaction
 

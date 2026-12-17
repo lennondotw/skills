@@ -39,6 +39,7 @@ missing. The skill distinguishes normal completion from cancellation and covers 
 | `component-sizing-strategy`      | Separate intrinsic component size from container-owned layout.           |
 | `css-border-stroke-strategy`     | Choose CSS stroke techniques with explicit layout trade-offs.            |
 | `dashboard-development`          | Build clean Vite + SolidJS dashboards with OKLCH tokens and zero jitter. |
+| `detached-text-highlight`        | Highlight flowing text via detached geometry overlays with zero reflow.  |
 | `expanded-touch-target`          | Expand compact controls without changing their visible footprint.        |
 | `fade-glass-by-strength`         | Animate glass strength without dirty partial-opacity blur.               |
 | `figma-browser-visual-compare`   | Compare measured Figma references with real browser rendering.           |

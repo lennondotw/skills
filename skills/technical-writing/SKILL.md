@@ -69,8 +69,12 @@ behaviour is an overview, and reviewers cannot approve an overview.
   that idea.
 - Do not compress. Dropped verbs, unexplained abbreviations, and arrows in place of words save
   characters and cost reading time.
-- Do not narrate the document ("this section will describe") or its history ("we first tried"). Keep
-  history only where it explains the current decision.
+- **Avoid parentheses.** Put the information in the sentence, give it its own sentence, or delete it.
+  Keep them for expanding an abbreviation at first use. The same goes for asides between dashes.
+- **A rewrite is not an expansion.** Add only what the reader needs in order to understand or trust the
+  statement. If the new version is longer, check that each added word earns its place.
+- Do not narrate the document, as in "this section will describe". Keep its history only where it
+  explains the current decision.
 - Delete closing paragraphs that repeat the section.
 
 | Instead of                                                    | Write                                                                              |
@@ -79,13 +83,13 @@ behaviour is an overview, and reviewers cannot approve an overview.
 | It should be noted that retries may potentially cause issues. | A retry can charge the customer twice, because the endpoint is not idempotent.     |
 | Router → cache miss → DB (P95 40 ms).                         | On a cache miss, the router reads the database, which takes 40 ms at P95.          |
 
-Read [references/rewrites.md](references/rewrites.md) when revising a draft. It has longer examples for
-summaries, reasoning, decisions, numbers, open points and failure behaviour.
+See [references/rewrites.md](references/rewrites.md) for more examples.
 
 ## Evidence and uncertainty
 
-- **Mark each number as measured, estimated or a target**, where it appears. Give the unit, and the
-  percentile, sample size, date and environment when they change what the number means.
+- **Mark each number as measured, estimated or a target**, where it appears. Give the unit.
+  Add the percentile, sample size, date or environment only when it changes what the number means, and
+  write it as part of the sentence. Put the remaining conditions in a footnote.
 - Use the precision the evidence supports. An estimate is "about 0.2 s", not "0.213 s".
 - Do not add percentiles of consecutive steps and call the sum a percentile of the whole.
 - Keep these apart: what was observed, what follows from it, what is assumed, what is unknown. Write
@@ -99,15 +103,15 @@ summaries, reasoning, decisions, numbers, open points and failure behaviour.
 
 ## Choosing the format
 
-| Content                                  | Format                                    |
-| ---------------------------------------- | ----------------------------------------- |
-| Argument, cause, trade-off               | Prose                                     |
-| Parallel items without shared attributes | Bulleted list                             |
-| Steps where order matters                | Numbered list                             |
-| Items compared on the same attributes    | Table                                     |
-| Magnitude, trend, distribution           | Chart                                     |
-| Connections, order, branching            | Diagram (Mermaid or SVG, never ASCII art) |
-| Text to copy or run                      | Fenced code block with its language       |
+| Content                                  | Format                                     |
+| ---------------------------------------- | ------------------------------------------ |
+| Argument, cause, trade-off               | Prose                                      |
+| Parallel items without shared attributes | Bulleted list                              |
+| Steps where order matters                | Numbered list                              |
+| Items compared on the same attributes    | Table                                      |
+| Magnitude, trend, distribution           | Chart                                      |
+| Connections, order, branching            | Diagram in Mermaid or SVG, never ASCII art |
+| Text to copy or run                      | Fenced code block with its language        |
 
 - **Show each fact once.** If a chart shows the values, the table goes and the prose explains them.
 - **Lists**: keep items parallel in grammar and similar in length. Reasoning broken into bullets loses

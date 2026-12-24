@@ -50,6 +50,7 @@ missing. The skill distinguishes normal completion from cancellation and covers 
 | `icon-opacity-on-layer`          | Fade an icon layer without darkening intersecting strokes.               |
 | `immutable-dialog-lifecycle`     | Preserve dialog identity through exit animations.                        |
 | `intent-derived-ui-state`        | Store durable intent and derive context-dependent UI state.              |
+| `interactive-document-writing`   | Write single-file, prerendered documents with small interactive figures. |
 | `intersection-sentinel-band`     | Give infinite-scroll look-ahead a real geometric extent.                 |
 | `keep-elements-in-flow`          | Prefer resilient flow layout over coordinate-driven positioning.         |
 | `layout-measurement-strategy`    | Measure intrinsic browser layout in its real rendering context.          |

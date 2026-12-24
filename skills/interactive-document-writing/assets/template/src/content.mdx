@@ -1,0 +1,118 @@
+export const meta = {
+  lang: "en",
+  title: "Queue latency after the split",
+  summary: "Splitting the shared queue cut median wait from 820 ms to 140 ms. This sample shows every element the template styles.",
+  facts: ["Sample content", "Dec 24, 2026"],
+};
+
+## The split removed most of the wait
+
+Requests used to share one queue with batch work. **Interactive requests now have their own**, so a
+long import no longer delays a reply. The numbers below are sample data for the template.
+
+<BarChart
+  title="Median wait before the first worker picks a request up"
+  unit=" ms"
+  data={[
+    { label: "Shared queue", value: 820 },
+    { label: "Split, cold", value: 310 },
+    { label: "Split, warm", value: 140, isKey: true },
+  ]}
+  caption="Sample data, 1,000 requests per setup."
+/>
+
+### Wait grows with load, but later
+
+<LineChart
+  title="Wait by load"
+  xLabel="Requests per second"
+  yLabel="P95 wait in ms"
+  unit=" ms"
+  series={[
+    { name: "Split", points: [[10, 120], [20, 130], [40, 160], [60, 210], [80, 330]] },
+    { name: "Shared", points: [[10, 300], [20, 420], [40, 760], [60, 1240], [80, 2100]] },
+  ]}
+/>
+
+### The queue decides how slow the slowest are
+
+The worker takes the most time in a typical request, but the longest waits come from the queue. Halve
+each of the two bars and compare what happens to P95.
+
+<LatencyExplorer
+  lang="en"
+  title="Where a request spends its time"
+  max={3000}
+  target={1500}
+  stages={[
+    { name: "Queue wait", p50: 180, p95: 1100 },
+    { name: "Load history", p50: 160, p95: 340 },
+    { name: "Check limits", p50: 90, p95: 180 },
+    { name: "Worker", p50: 520, p95: 820 },
+  ]}
+  caption="Sample data: 6,000 simulated requests, with stages that vary independently."
+/>
+
+## How a request moves
+
+The router decides once, at admission. Nothing downstream looks at the request type again.
+
+```mermaid label="A request passes the router into one of two queues and then a worker" caption="Batch work cannot occupy interactive workers."
+flowchart LR
+  A[Client] --> B{Router}
+  B -- interactive --> C[Fast queue]
+  B -- batch --> D[Bulk queue]
+  C --> E[Workers]
+  D --> F[Batch workers]
+```
+
+<TabsExample
+  label="Request type"
+  tabs={[
+    { name: "Interactive", text: "Admitted at once, dropped after 8 seconds, never retried by the queue." },
+    { name: "Batch", text: "Waits for a free batch worker, retried three times with a growing delay, then parked for a person to look at." },
+  ]}
+/>
+
+### The full path of a batch job
+
+A job that fails three times is parked, and only a person can take it out again.[^1]
+
+[^1]: Parked jobs are kept for 30 days. This is sample data.
+
+```mermaid label="A batch job from upload to a report or the parking lot" caption="A wide diagram that starts at the text edge and runs out to the right." wide="right"
+flowchart LR
+  A[Upload] --> B[Bulk queue] --> C[Worker] --> D{Succeeded?}
+  D -- yes --> E[Report]
+  D -- no --> F[Parking lot]
+```
+
+![Worker load over one day, one row per worker](./sample.svg "Worker load over one day. A wide picture fills the frame. | wide")
+
+## What changes in code
+
+```ts title="router.ts" {3}
+export function route(request: Request): QueueName {
+  // The caller states the type; the router never guesses it.
+  return request.type === "interactive" ? "fast" : "bulk";
+}
+```
+
+```diff title="limits.yaml"
+ queues:
+-  shared: { workers: 24 }
++  fast: { workers: 16 }
++  bulk: { workers: 8 }
+```
+
+## Limits per queue
+
+| Queue | Holds                        | Workers | Deadline |
+| ----- | ---------------------------- | ------: | -------: |
+| Fast  | Requests a person waits for  |      16 |      8 s |
+| Bulk  | Imports, exports, reindexing |       8 |   30 min |
+
+Two limits stay the same:
+
+- A tenant holds at most a quarter of the workers.
+- A request larger than `4 MB` goes to `bulk`, whatever its type.

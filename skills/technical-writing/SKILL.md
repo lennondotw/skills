@@ -79,6 +79,9 @@ behaviour is an overview, and reviewers cannot approve an overview.
 | It should be noted that retries may potentially cause issues. | A retry can charge the customer twice, because the endpoint is not idempotent.     |
 | Router → cache miss → DB (P95 40 ms).                         | On a cache miss, the router reads the database, which takes 40 ms at P95.          |
 
+Read [references/rewrites.md](references/rewrites.md) when revising a draft. It has longer examples for
+summaries, reasoning, decisions, numbers, open points and failure behaviour.
+
 ## Evidence and uncertainty
 
 - **Mark each number as measured, estimated or a target**, where it appears. Give the unit, and the

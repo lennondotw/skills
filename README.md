@@ -66,6 +66,7 @@ missing. The skill distinguishes normal completion from cancellation and covers 
 | `seamless-hit-target`            | Expand hit targets without changing visible or focus geometry.           |
 | `shared-list-hover-progress`     | Carry hover fade-in progress between rows during quick pointer moves.    |
 | `shared-spring-offset-decay`     | Coordinate surface motion and content alignment with a decaying offset.  |
+| `skip-sliver-margins`            | Avoid thin leftover margins when a framed layout goes full width.        |
 | `stable-control-position`        | Keep a control in place while it is being operated.                      |
 | `stable-width-button`            | Reserve dynamic label width to prevent button jitter.                    |
 | `standalone-divider-spacer`      | Keep dividers and fixed gaps independent from content elements.          |

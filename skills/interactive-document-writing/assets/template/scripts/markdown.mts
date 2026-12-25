@@ -259,7 +259,21 @@ export function mdxPlugin(): Plugin {
       stylePropertyNameCase: "css",
       // Without it, bold that ends in Chinese, Japanese or Korean punctuation does not close.
       remarkPlugins: [remarkGfm, remarkCjkFriendly, remarkDiagram, remarkPicture],
-      remarkRehypeOptions: { footnoteBackLabel: (index) => `↩ ${index + 1}` },
+      remarkRehypeOptions: {
+        footnoteBackLabel: (index) => `↩ ${index + 1}`,
+        // iOS draws a bare U+21A9 as an emoji; U+FE0E asks for the text form.
+        footnoteBackContent: (_, reference) => [
+          { type: "text", value: "\u21A9\uFE0E" },
+          ...(reference > 1
+            ? [{
+              type: "element" as const,
+              tagName: "sup",
+              properties: {},
+              children: [{ type: "text" as const, value: String(reference) }],
+            }]
+            : []),
+        ],
+      },
       rehypePlugins: [
         rehypeSlug,
         [

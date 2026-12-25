@@ -78,6 +78,16 @@ missing. The skill distinguishes normal completion from cancellation and covers 
 | `web-ui-standards`               | Apply accessible responsive UI and design-system standards.              |
 | `zero-height-side-element`       | Add side content without increasing a row's block size.                  |
 
+## Related Repositories
+
+- [Edge-to-Edge Mobile Web](https://github.com/lennondotw/edge-to-edge-mobile-web) measures how
+  Safari on iPhone and iPad behaves around a web page: toolbar and status bar color, `theme-color`,
+  `100dvh`, safe areas and dark mode. It includes screenshots, fixes and a skill of its own:
+
+  ```sh
+  npx skills add lennondotw/edge-to-edge-mobile-web@edge-to-edge-mobile-web -g -y
+  ```
+
 ## Evaluation
 
 Repository-owned evaluations live under `evals/<skill-name>/`, outside installable skill folders.

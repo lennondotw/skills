@@ -247,7 +247,7 @@
   .zoom[data-state="closing"] .zoom-stage > * { pointer-events: auto; }
   .zoom-close, .zoom-tools { position: fixed; border-radius: 999px; background: var(--surface-strong); opacity: 0; transition: opacity 180ms ease-out; }
   .zoom[data-state="open"] :is(.zoom-close, .zoom-tools) { opacity: 1; }
-  .zoom-close { top: 16px; right: 16px; }
+  .zoom-close { top: 16px; right: calc(16px + env(safe-area-inset-right, 0px)); }
   .zoom-tools { bottom: 20px; left: 50%; translate: -50% 0; display: flex; padding: 2px; }
   .zoom button { display: grid; place-items: center; min-width: 40px; height: 40px; border-radius: 999px; font-size: 13px; font-variant-numeric: tabular-nums; }
   .zoom button:hover { background: var(--line-strong); }
@@ -327,12 +327,18 @@
   .panel { grid-area: 1 / 1; min-width: 0; }
   .panel:not([data-selected]) { visibility: hidden; }
 
-  /* There is no room beside the frame here, so it fills the window: no side lines or grid along the
-     edges, and every node moves inside instead of being cut off. */
+  /* The frame fills the window here. A side that touches the screen's edge has no line, and its nodes
+     move inside instead of being cut off. A side with a safe area keeps the line and the grid. */
   @media (max-width: 1180px) {
-    .frame { width: 100%; margin-left: 0; border-inline: 0; }
-    .frame::before, .frame::after { display: none; }
-    .masthead::after, .section-bar::after, .prose > section::after { inset-inline: 0; }
+    .frame { --left: env(safe-area-inset-left, 0px); --right: env(safe-area-inset-right, 0px); width: calc(100% - var(--left) - var(--right)); margin-left: var(--left); border-width: 0 min(1px, var(--right)) 0 min(1px, var(--left)); }
+    .masthead::after, .section-bar::after, .prose > section::after { left: max(-3px, -1 * var(--left)); right: max(-3px, -1 * var(--right)); }
+    /* Twice the window, because the frame is off centre when only one side has a safe area. */
+    .masthead::before, .section-bar::before, .prose > section::before { width: 200vw; }
+    /* See side-line.ts. */
+    [data-browser-column="left"] .frame { border-left-width: 1px; }
+    [data-browser-column="left"] :is(.masthead, .section-bar, .prose > section)::after { left: -1px; }
+    [data-browser-column="right"] .frame { border-right-width: 1px; }
+    [data-browser-column="right"] :is(.masthead, .section-bar, .prose > section)::after { right: -1px; }
   }
   @media (max-width: 760px) {
     :root { --gutter: 20px; }

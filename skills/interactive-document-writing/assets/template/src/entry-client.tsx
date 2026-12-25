@@ -1,5 +1,6 @@
 import { hydrate } from "solid-js/web";
 import { setUpSectionBar } from "./doc/section-bar";
+import { setUpSideLine } from "./doc/side-line";
 import { setUpZoom } from "./doc/zoom";
 import { islands } from "./islands";
 import "./styles.css";
@@ -12,6 +13,7 @@ for (const element of document.querySelectorAll<HTMLElement>("[data-island]")) {
 }
 
 setUpSectionBar();
+setUpSideLine();
 setUpZoom();
 
 // Static HTML needs no islands for its small behaviours; copy buttons share one listener.

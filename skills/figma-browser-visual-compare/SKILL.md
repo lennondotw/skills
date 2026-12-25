@@ -5,7 +5,7 @@ description: >-
   with real Chromium rendering, measures both Figma layers and DOM geometry, and inspects expected,
   actual, and pixel-diff images from single atoms up to full compositions. Use it for Figma-to-code
   work, pixel-perfect or high-fidelity UI implementation, Storybook/design alignment, screenshot-diff
-  iteration, static visual regression diagnosis, 视觉还原、设计稿对齐、截图 diff、像素对齐, or whenever
+  iteration, static visual regression diagnosis, visual fidelity checks against a design, or whenever
   spacing, geometry, typography, strokes, shadows, backgrounds, clipping, or layout do not
   convincingly match the design. Code inspection or a single screenshot is not equivalent evidence.
 ---

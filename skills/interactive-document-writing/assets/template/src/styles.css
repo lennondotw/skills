@@ -224,7 +224,8 @@
   .section-bar a { display: block; padding: 8px 10px; border-radius: 6px; line-height: 1.5; color: var(--ink-2); cursor: default; transition: background-color 180ms ease-out; }
   .section-bar a:hover { background: var(--surface-strong); color: var(--ink); transition-duration: 30ms; }
   .section-bar a[aria-current] { color: var(--ink); font-weight: 500; }
-  @keyframes reading { to { transform: scaleX(1); } }
+  /* Safari squares the progress whenever scrolling stops if the start is left implicit. */
+  @keyframes reading { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @media (scripting: none) {
     .section-bar { position: relative; }
     [data-copy], .expand { display: none; }
@@ -326,9 +327,12 @@
   .panel { grid-area: 1 / 1; min-width: 0; }
   .panel:not([data-selected]) { visibility: hidden; }
 
-  /* The frame touches the window here, so every node moves inside it instead of being cut off. */
+  /* There is no room beside the frame here, so it fills the window: no side lines or grid along the
+     edges, and every node moves inside instead of being cut off. */
   @media (max-width: 1180px) {
-    .masthead::after, .section-bar::after, .prose > section::after { inset-inline: -1px; }
+    .frame { width: 100%; margin-left: 0; border-inline: 0; }
+    .frame::before, .frame::after { display: none; }
+    .masthead::after, .section-bar::after, .prose > section::after { inset-inline: 0; }
   }
   @media (max-width: 760px) {
     :root { --gutter: 20px; }

@@ -5,7 +5,9 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --canvas: oklch(0 0 0);
+    /* Hex for compatibility: some hosts read the page's background to colour the area around it and
+       understand only rgb(). With oklch() the Claude desktop browser shows white lines at the sides. */
+    --canvas: #000;
     --surface: oklch(0.165 0 0);
     --surface-strong: oklch(0.24 0 0);
     --line-faint: oklch(0.17 0 0);

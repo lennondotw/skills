@@ -14,6 +14,10 @@ This repository publishes reusable, app-independent agent skills.
 
 - Use lowercase kebab-case names and keep frontmatter `name` equal to the skill directory name.
 - Keep public skill content self-contained and suitable for public distribution.
+- Write everything in English only: skill text, descriptions and trigger phrases, templates, control
+  labels, code, comments, evaluations and commit messages. Do not ship translations or examples in
+  other languages, also when a skill grew out of work in another language. Describe such a case in
+  English instead.
 - Keep validation limited to repository structure and file format. Do not add content inspection or
   sensitive-term rules to the validator.
 - Add a regression eval before changing behavior when a reproducible failure is known.
